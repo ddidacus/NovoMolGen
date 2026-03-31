@@ -128,8 +128,13 @@ def run_finetune(cfg: DictConfig) -> None:
             f"finetune.n_jobs={requested_n_jobs} exceeds available CPU cores "
             f"({available_n_jobs}); using {n_jobs}."
         )
+    evaluator_kwargs = {}
+    if cfg.finetune.task_name == "roshambo2":
+        evaluator_kwargs["roshambo_sdf_path"] = cfg.finetune.roshambo_sdf_path
+
     task = MoleculeEvaluator(
-        task_names=[cfg.finetune.task_name], batch_size=128, n_jobs=n_jobs
+        task_names=[cfg.finetune.task_name], batch_size=128, n_jobs=n_jobs,
+        **evaluator_kwargs,
     )
 
     def reward_fn(smiles):
@@ -149,7 +154,9 @@ def run_finetune(cfg: DictConfig) -> None:
     except KeyError as e:
         raise NotImplementedError(f"Unsupported finetune type: {e}")
 
-    finetune_cfg = CfgCls(output_dir=str(output_dir), **cfg.finetune)
+    # Strip keys not recognized by the trainer config class
+    finetune_dict = {k: v for k, v in cfg.finetune.items() if k not in ("roshambo_sdf_path",)}
+    finetune_cfg = CfgCls(output_dir=str(output_dir), **finetune_dict)
     finetune_cfg.max_length = cfg.dataset.max_seq_length  # enforce consistency
 
     trainer = TrainerCls(
@@ -167,11 +174,11 @@ def run_finetune(cfg: DictConfig) -> None:
         wandb.init(
             entity=os.getenv("WANDB_ENTITY"),
             project=os.getenv("WANDB_PROJECT"),
-            name=exp_name,
+            name=os.getenv("WANDB_NAME", exp_name),
             config=OmegaConf.to_container(cfg),
-            tags=os.getenv("WANDB_TAGS", "").split(","),
+            tags=[t for t in os.getenv("WANDB_TAGS", "").split(",") if t],
             mode=os.getenv("WANDB_MODE", "online"),
-            resume=True,
+            resume="never",
         )
 
     trainer.train(resume_from_checkpoint=False)

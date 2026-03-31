@@ -149,6 +149,13 @@ class MoleculeEvaluator:
         self.device = device
         self.n_jobs = n_jobs
 
+        if "roshambo2" in task_names:
+            from src.eval.components.roshambo import RoshamboReward
+            self._roshambo_reward = RoshamboReward(
+                sdf_path=kwargs.get("roshambo_sdf_path"),
+                n_jobs=n_jobs,
+            )
+
     def __call__(
         self,
         gen_smiles: List[str],
@@ -311,6 +318,9 @@ class MoleculeEvaluator:
                         score["Er"].append(Er)
                         score["sum_Ea_Er"].append(sum_Ea_Er)
                         score["diff_Ea_Er"].append(diff_Ea_Er)
+            elif task_name == "roshambo2":
+                score = self._roshambo_reward(gen_smiles)
+
             else:
                 raise ValueError(f"Unknown task name: {self.task_names}")
             score_dict[task_name] = score

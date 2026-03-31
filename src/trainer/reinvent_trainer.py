@@ -514,6 +514,22 @@ class REINVENTTrainer(PolicyTrainer):
 
         metrics = {**generation_metrics, **reward_metrics, **loss_metrics}
         accelerator.backward(loss)
+
+        # --- NaN / Inf diagnostic ------------------------------------------------
+        if torch.isnan(loss) or torch.isinf(loss):
+            logger.warning("Loss is NaN/Inf (%s). Skipping optimizer step.", loss.item())
+            optimizer.zero_grad()
+            return metrics
+        has_nan_grad = any(
+            p.grad is not None and (torch.isnan(p.grad).any() or torch.isinf(p.grad).any())
+            for p in model.parameters()
+        )
+        if has_nan_grad:
+            logger.warning("NaN/Inf gradients detected after backward. Skipping optimizer step.")
+            optimizer.zero_grad()
+            return metrics
+        # -------------------------------------------------------------------------
+
         if self.config.max_grad_norm is not None and self.config.max_grad_norm > 0:
             grad_norm = accelerator.clip_grad_norm_(model.parameters(), self.config.max_grad_norm)
             metrics.update({"train/grad_norm": grad_norm.item()})
@@ -758,21 +774,6 @@ class REINVENTTrainer(PolicyTrainer):
             skip_special_tokens=True,
             clean_up_tokenization_spaces=False,   # important to avoid re-inserting spaces
         )
-        if smiles_list != decoded:
-            diffs = [
-                f"{orig}  →  {dec}"
-                for orig, dec in zip(smiles_list, decoded)
-                if orig != dec
-            ]
-            logger.warning(
-                "[Replay-Buffer preload] Tokenisation round-trip mismatch on "
-                f"{len(diffs)} / {len(smiles_list)} molecules:\n"
-                + "\n".join(diffs[:20])                  # show up to 20 lines
-                + ("\n…" if len(diffs) > 20 else "")
-            )
-            if isinstance(ref_model, NovoMolGen):
-                smiles_list = decoded
-
 
         # Compute log-prob under the *prior* (frozen) model
         ref_model.eval()            # just to be safe

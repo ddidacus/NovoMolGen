@@ -16,7 +16,10 @@ higher_is_better: true
 oracle_call_budget: 10000
 penalty_coef: 500
 sigma: 1000
-experience_replay: 32
+# ===== Ablation
+prefill_experience_replay: false
+experience_replay: 0
+# =====
 experience_sampling: 'weighted'
 early_stopping: 2000
 max_length: 64
@@ -27,7 +30,6 @@ fraction_selected: 0.1
 scaffold_filter: false
 wandb_tag: 'PMO_Benchmark'
 only_novel_samples: false
-prefill_experience_replay: true
 temp_patience: 5
 temp_multiplier: 1.10
 temp_max: 2.0

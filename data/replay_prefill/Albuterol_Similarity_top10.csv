@@ -1,0 +1,11 @@
+SMILES,score
+CC(C)[C@H](O)C1(CN[C@@H](C)c2cccc(CO)c2)CC1,0.636816
+CC[C@H](NC[C@H](O)c1ccc(Cl)cc1Cl)[C@@H](C)O,0.634921
+C[C@H](O)C[C@@H](C)N[C@H](C)c1ccc(Cl)cc1O,0.633880
+CC(C)Oc1cccc([C@H](O)CN[C@@H](C)c2cccc(CO)c2)c1,0.631579
+CC(C)[C@](C)(O)CN[C@@H]1CCCc2ccc(O)cc21,0.626263
+CCC(CC)[C@@H](O)CN[C@@H](C)c1cccc(O)c1,0.625000
+C[C@H](O)CNC[C@@H](O)c1ccc(F)c(Br)c1,0.622222
+CCCSC[C@H](C)NCc1cc(C)ccc1O,0.613757
+CSCC(C)(C)NC[C@@H](O)c1c(F)cccc1F,0.604167
+CCCN(Cc1ccccc1O)C[C@@H](O)[C@@H](C)O,0.594872

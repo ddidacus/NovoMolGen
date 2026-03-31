@@ -1,0 +1,11 @@
+SMILES,score
+O=S(=O)(CC(F)(F)F)c1ccc(-c2cccc(O)c2)cc1,0.406593
+Nc1ccc(S(=O)(=O)Nc2cccc(C(F)(F)F)c2)cc1,0.391304
+CCOC(=O)c1cccc(F)c1-c1ccc(S(N)(=O)=O)cc1,0.378947
+CS(=O)(=O)c1ccc(-c2cn(CC(F)(F)F)cn2)cc1,0.373626
+Cc1ccc(CNC(=O)c2ccnc(C(F)(F)F)c2)cc1,0.372340
+NS(=O)(=O)c1ccc(-c2cncc3cc(CO)oc23)cc1,0.368421
+C[C@H](N)c1ccc(-c2cccc(S(N)(=O)=O)c2)cc1,0.366667
+Cc1ccc(S(=O)(=O)N(C)Cc2cc(C)ccc2F)cc1,0.361702
+COCCn1nccc(-c2ccc(S(N)(=O)=O)cc2)c1=O,0.357895
+Cc1cc(Cl)cc(CNc2ccc(S(N)(=O)=O)cc2)c1,0.354839

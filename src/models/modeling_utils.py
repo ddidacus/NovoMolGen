@@ -37,6 +37,7 @@ def generate_valid_smiles(
         device=device
         )
     decoded_strings = outputs[model.mol_type]
+    print(decoded_strings)
     sequences = outputs['sequences']
 
     converted_sequences = []  # always SMILES or kept as-is if mol_type == SMILES
@@ -158,11 +159,17 @@ def _sample_molecules_hfmodel(
 
     input_ids = base.expand(batch_size, -1).contiguous()
 
+    # Align with flash-attn semantics: top_k=0 means "no top-k filtering"
+    # and top_p<=0 means "no top-p filtering" (pure multinomial sampling).
+    # HuggingFace treats top_p=0 as "keep only argmax", so we remap to 1.0.
+    hf_top_k = top_k if top_k > 0 else 0  # HF: 0 disables top-k
+    hf_top_p = top_p if 0 < top_p < 1.0 else 1.0  # HF: 1.0 disables top-p
+
     gen_args = dict(
         do_sample=True,
         temperature=temperature,
-        top_k=top_k,
-        top_p=top_p,
+        top_k=hf_top_k,
+        top_p=hf_top_p,
         max_new_tokens=max_length,
         eos_token_id=eos,
         pad_token_id=pad,

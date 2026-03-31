@@ -1,0 +1,11 @@
+SMILES,score
+O=C(NC/C=C/C1CC1)N1CC=C(c2c[nH]c3ncccc23)CC1,0.840000
+Nc1n[nH]c2ccc(-c3cnc(=O)n(-c4ccc(F)cc4)c3)cc12,0.780000
+CC(C)Oc1ncc(-n2c(-c3nonc3N)nc3ccccc32)cn1,0.730000
+N#Cc1cc(-c2ccc3[nH]nc(N)c3c2)ccc1F,0.720000
+Oc1cc(-c2ccc3c(c2)OCO3)nn1-c1ccc2[nH]ncc2c1,0.710000
+O=C1Nc2ccc(Cl)cc2/C1=C/c1ccc(O)c(C(=O)O)c1,0.680000
+Cc1cccc2ncc(-c3ccc4[nH]nc(N)c4c3)nc12,0.660000
+c1nc(N2CC[C@H](Oc3ccc(C4CC4)cn3)C2)c2cc[nH]c2n1,0.650000
+O=C1N[C@@H](C(=O)Nc2n[nH]c3cc(O)ccc23)CCO1,0.650000
+Nc1nc(NCCO)nc(NCCO)c1[N+](=O)[O-],0.640000

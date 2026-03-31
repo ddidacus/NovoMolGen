@@ -1,0 +1,11 @@
+SMILES,score
+Cc1cc(NC(=O)[C@H]2CCOC2)nn1-c1cccc(Cl)c1,0.948415
+Cn1nc([C@H]2CCCO2)cc1NC(=O)c1cc(F)ccc1F,0.948396
+CC[C@@]1(C)CN(C(=O)c2c[nH]nc2-c2ccsc2)CCO1,0.948346
+O=C(N[C@@H]1C[C@H]1C1CCOCC1)c1nsc2ccccc12,0.948266
+Cc1ncc(C(=O)N[C@H]2CCc3ccccc3C2)c(C2CC2)n1,0.948264
+O=C(Cc1ccc(F)cc1F)Nc1ccc2c(c1)OCCO2,0.948236
+C[C@H]1Oc2ccccc2[C@H]1NS(=O)(=O)c1ccc(F)cc1,0.948139
+C[C@H]1C[C@@H](O)CCN1C(=O)CCc1nc2ccccc2s1,0.948068
+Cc1ccccc1S(=O)(=O)Nc1cc(C(C)(C)C)nn1C,0.948054
+C[C@H](c1ccccn1)N(C)C(=O)[C@@H]1CC(=O)Nc2ccccc21,0.947986

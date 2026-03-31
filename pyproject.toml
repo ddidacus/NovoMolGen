@@ -91,17 +91,11 @@ dependencies = [
     "fcd_torch==1.0.7",
     "rd-filters @ git+https://github.com/PatWalters/rd_filters.git",
     "hf-transfer>=0.1.9",
+    "roshambo2",
 ]
 
 [tool.setuptools]
 py-modules = []
-
-[tool.gantry]
-workspace = "ai2/oe-adapt-code"
-gh_token_secret = "michaeln_GITHUB_TOKEN"
-budget = "ai2/oe-adapt"
-log_level = "warning"
-quiet = false
 
 [tool.uv]
 package = false
